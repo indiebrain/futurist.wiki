@@ -42,7 +42,7 @@ for a list of users:
 
 ```ruby
 users_data = users.map { |user|
-  Net::HTTP.get(URI("http://remote-data-provider.example/users#{user.id}"))
+  Net::HTTP.get(URI("http://remote-data-provider.example/users/#{user.id}"))
 }
 ```
 
@@ -54,7 +54,7 @@ concurrently which reduces the run-time to something approaching O(1).
 
 ```ruby
 users_data = users.map { |user|
-  Futurist::Future.new { Net::HTTP.get(URI("http://remote-data-provider.example/users#{user.id}")) }
+  Futurist::Future.new { Net::HTTP.get(URI("http://remote-data-provider.example/users/#{user.id}")) }
 }.
 map(&:value)
 ```
